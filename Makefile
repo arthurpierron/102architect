@@ -7,6 +7,7 @@
 
 SRC = architect.c \
       flag_r_s.c \
+	  find_error.c \
 
 OBJ = $(SRC:.c=.o)
 

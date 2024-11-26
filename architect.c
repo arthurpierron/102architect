@@ -90,8 +90,6 @@ double **flag_z(double **result, char **av, int i)
         if (!matr_scale[i])
             return NULL;
     }
-    if (!(av[i + 1]) || !(av[i + 2]))
-        return NULL;
     printf("Scaling by factors %d and %d\n", atoi(av[i + 1]),
     atoi(av[i + 2]));
     matr_scale = put_in_scale(matr_scale, av, i);
@@ -117,6 +115,8 @@ int main(int ac, char **av)
 {
     double **result = NULL;
 
+    if (find_error(ac, av) == 84)
+        return 84;
     for (int i = 0; i < ac; i++) {
         result = find_flag(i, av, result);
     }

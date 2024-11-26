@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include <ctype.h>
 
 double **put_in_rotate(double **matr_rotate, char **av, int i)
 {
@@ -48,7 +49,7 @@ double **flag_r(double **result, char **av, int i)
     return multi_matr(result, matr_rotate);
 }
 
-double **put_in_reflection(double **matr_reflection, char **av, int i)
+static double **put_in_reflection(double **matr_reflection, char **av, int i)
 {
     double angle_degrees = atof(av[i + 1]);
     double angle_radians = angle_degrees * (3.14159265358979323846 / 180);
