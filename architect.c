@@ -111,6 +111,18 @@ double **find_flag(int i, char **av, double **result)
     return result;
 }
 
+void display_matr(double **result, int i)
+{
+    for (int j = 0; j < 3; j++) {
+        if (i == 2 && j == 2) {
+            printf("%.2f", result[i][j]);
+        } else {
+            printf("%.2f\t", result[i][j]);
+        }
+    }
+    printf("\n");
+}
+
 int main(int ac, char **av)
 {
     double **result = NULL;
@@ -122,12 +134,8 @@ int main(int ac, char **av)
     }
     if (result == NULL)
         return 84;
-    for (int i = 0; i < 3; i++) {
-        for (int j = 0; j < 3; j++) {
-            printf("%.2f  ", result[i][j]);
-        }
-        printf("\n");
-    }
+    for (int i = 0; i < 3; i++)
+        display_matr(result, i);
     matr_on_point(result, av);
     for (int i = 0; i < 3; i++)
         free(result[i]);
