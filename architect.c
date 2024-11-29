@@ -114,7 +114,7 @@ double **find_flag(int i, char **av, double **result)
 void display_matr(double **result, int i)
 {
     for (int j = 0; j < 3; j++) {
-        if (i == 2 && j == 2) {
+        if (j == 2) {
             printf("%.2f", result[i][j]);
         } else {
             printf("%.2f\t", result[i][j]);
